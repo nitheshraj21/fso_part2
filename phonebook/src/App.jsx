@@ -7,21 +7,27 @@ const App = () => {
   ]) 
   const [newName, setNewName] = useState('')
 
-  const addName = (event) => {
-     event.preventDefault();
-     const nameObject =  {
-      name : newName
-     }
-
-     const newPersons = persons.concat(nameObject)
-     setPersons(newPersons)
-     setNewName('');
-     console.log(persons)
-  }
-
   const handleNameChange = (event) => {
     console.log(event.target.value)
     setNewName(event.target.value)
+  }
+
+  const addName = (event) => {
+     event.preventDefault();  
+
+     if(persons.some(person => person.name === newName)){
+      alert(`${newName} already exists in phonebook.`)
+      setNewName('')
+     }
+     else{
+     const nameObject =  {
+        name : newName
+        } 
+        const newPersons = persons.concat(nameObject)
+        setPersons(newPersons)
+        setNewName('');
+        console.log(persons)
+     }
   }
 
   return (
@@ -37,11 +43,11 @@ const App = () => {
         </div>
       </form>
       <h2>Numbers</h2>
-      <ul>
+      <div>
         {persons.map(person => 
           <Person  person={person} />
         )}
-      </ul>
+      </div>
     </div>
     
   )
