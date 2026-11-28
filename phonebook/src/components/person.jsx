@@ -1,5 +1,5 @@
 const Person = ({ person }) => {
-  return <p>{person.name}</p>
+  return <p key={person.id}>{person.name} {person.number}</p>
 }
 
 export default Person
