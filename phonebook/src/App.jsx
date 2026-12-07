@@ -7,6 +7,7 @@ const App = () => {
   ]) 
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
+  const [newFilter, setFilter] = useState('')
 
   const handleNameChange = (event) => {
     console.log(event.target.value)
@@ -16,7 +17,10 @@ const App = () => {
     console.log(event.target.value)
     setNewNumber(event.target.value)
   }
-
+  const handleFilterChange = (event) => {
+    setFilter(event.target.value)
+  }
+ 
   const addName = (event) => {
      event.preventDefault();  
 
@@ -27,27 +31,37 @@ const App = () => {
      else{
      const nameObject =  {
         name : newName ,
-        number : newNumber
+        number : newNumber,
+        id: String(persons.length + 1)
         } 
         const newPersons = persons.concat(nameObject)
         setPersons(newPersons)
         setNewName('');
         setNewNumber('')
-        id: String(persons.length + 1)
         console.log(persons)
      }
   }
 
+  const personsToShow = persons.filter(person =>{
+    return person.name.toLowerCase().includes(newFilter.toLowerCase())
+  }
+)
+
   return (
     <div>
       <h2>Phonebook</h2>
+        
+          filter shown with : <input value = {newFilter}
+          onChange={handleFilterChange}/>
+
+      <h2>add a new</h2>
       <form onSubmit={addName}>
         <div>
           name: <input value={newName}
           onChange={handleNameChange}/><br></br>
 
           phone number: <input value={newNumber}
-          onChange={handleNumberChange}/>
+          onChange={handleNumberChange}/><br></br>
         </div>
         <div>
           <button type="submit">add</button>
@@ -55,8 +69,8 @@ const App = () => {
       </form>
       <h2>Numbers</h2>
       <div>
-        {persons.map(person => 
-          <Person  person={person} />
+        {personsToShow.map(person => 
+          <Person   key={person.id} person={person} />
         )}
       </div>
     </div>
